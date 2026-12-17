@@ -2,8 +2,11 @@
 Name = Fileshare
 Module = fileshare
 
-[Python]
-Version = 2+
-
 [Documentation]
 Description = Make a shared folder available to exchange files over chat.
+
+[Python]
+Version = 3
+
+[Errbot]
+min = 6.1.0
