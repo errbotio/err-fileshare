@@ -182,6 +182,26 @@ class TestFileshareCommands:
         assert captured_fsource is not None
         assert captured_fsource.closed
 
+    def test_download_unsupported_backend_missing_method(self, testbot):
+        plugin = self._plugin(testbot)
+        (plugin.fileshare_path / "sample.txt").write_bytes(b"data")
+
+        with patch.object(plugin._bot, "send_stream_request", None):
+            testbot.push_message("!download sample.txt")
+            reply = testbot.pop_message()
+
+        assert reply == f"File transfers are not supported by the '{plugin.mode}' backend."
+
+    def test_download_unsupported_backend_not_implemented(self, testbot):
+        plugin = self._plugin(testbot)
+        (plugin.fileshare_path / "sample.txt").write_bytes(b"data")
+
+        with patch.object(plugin, "send_stream_request", side_effect=NotImplementedError):
+            testbot.push_message("!download sample.txt")
+            reply = testbot.pop_message()
+
+        assert reply == f"File transfers are not supported by the '{plugin.mode}' backend."
+
     def test_callback_stream_saves_file(self, testbot):
         plugin = self._plugin(testbot)
         payload = b"uploaded file bytes"
