@@ -80,6 +80,9 @@ class FileShare(BotPlugin):
         if not target.is_file():
             return f"File not found {filename}"
 
+        if not callable(getattr(self._bot, "send_stream_request", None)):
+            return f"File transfers are not supported by the '{self.mode}' backend."
+
         fsource = target.open("rb")
         try:
             stream = self.send_stream_request(
@@ -88,6 +91,9 @@ class FileShare(BotPlugin):
                 name=filename,
                 size=target.stat().st_size,
             )
+        except NotImplementedError:
+            fsource.close()
+            return f"File transfers are not supported by the '{self.mode}' backend."
         except Exception:
             fsource.close()
             raise

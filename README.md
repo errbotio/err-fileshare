@@ -28,6 +28,9 @@ Execute `!help Fileshare` to get an overview of available commands.
 
 Files sent to the bot over chat are saved in the `public` directory under `BOT_DATA_DIR`.
 
+Note: `!download` and incoming file uploads require an Errbot backend that implements
+file stream transfers (`send_stream_request`, such as IRC, Telegram, or SlackV3).
+
 ### Examples
 
 ```text
